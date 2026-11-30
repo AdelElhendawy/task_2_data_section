@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلل درجات الطلاب المتعثرين</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page-container">
+        <header class="top-bar">
+            <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+                <span class="brand-icon">م</span>
+                <span>نظام متابعة الطلاب</span>
+            </a>
+
+            <button id="themeToggle" class="theme-toggle" type="button">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+        </header>
+
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">إدارة الشؤون الأكاديمية</p>
+                <h1>محلل درجات الطلاب المتعثرين</h1>
+                <p class="page-description">
+                    أضف متوسط الطالب لمراجعة حالته واحتساب درجات الرأفة عند انطباق الشروط.
+                </p>
+            </div>
+
+            <div class="heading-mark" aria-hidden="true">📋</div>
+        </section>
+
+        <section class="summary-card">
+            <div class="summary-icon">🎓</div>
+            <div>
+                <p class="summary-label">الطلاب المتعثرون</p>
+                <p class="summary-value"><span id="strugglingCount">0</span> طالب</p>
+            </div>
+            <p class="summary-note">المتوسط من 40 إلى 49</p>
+        </section>
+
+        <section class="content-grid">
+            <section class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">بيانات الطالب</p>
+                        <h2>إضافة طالب</h2>
+                    </div>
+                    <span class="section-number">01</span>
+                </div>
+
+                <form id="studentForm">
+                    <label for="studentId">رقم الطالب (ID)</label>
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="اكتب رقم الطالب"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="average">متوسط الدرجات (Average)</label>
+                    <input
+                        type="number"
+                        id="average"
+                        placeholder="من 0 إلى 100"
+                        min="0"
+                        max="100"
+                        step="any"
+                        required
+                    >
+
+                    <p class="form-hint">
+                        تُضاف 5 درجات رأفة للمتوسطات من 40 إلى 49، بحد أقصى 50.
+                    </p>
+
+                    <button id="addBtn" type="submit">إضافة إلى القائمة</button>
+                </form>
+
+                <div id="messageBox" class="message" aria-live="polite"></div>
+            </section>
+
+            <section class="table-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">سجل الدرجات</p>
+                        <h2>قائمة الطلاب</h2>
+                    </div>
+                    <span class="section-number">02</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطالب</th>
+                                <th>المتوسط</th>
+                                <th>بعد الرأفة</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <tr id="emptyRow">
+                                <td colspan="4">لا توجد بيانات لعرضها حتى الآن.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section class="results-card">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">مراجعة الحالات</p>
+                    <h2>الطلاب المتعثرون</h2>
+                </div>
+                <span class="range-badge">40 — 49</span>
+            </div>
+
+            <div id="resultsBox" class="results-box">
+                <p class="empty-results">ستظهر هنا بيانات الطلاب الذين ينطبق عليهم شرط التعثر.</p>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>نظام متابعة الطلاب</span>
+            <span>متابعة أكاديمية واضحة ومنظمة</span>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

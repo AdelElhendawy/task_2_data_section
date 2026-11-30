@@ -1,0 +1,529 @@
+/* 1. تعريف ألوان الواجهة */
+:root {
+    --background: #f3f5f4;
+    --surface: #ffffff;
+    --surface-soft: #f7f9f8;
+    --text: #202b2a;
+    --muted: #788582;
+    --primary: #167c70;
+    --primary-dark: #10675d;
+    --primary-soft: #e6f3f0;
+    --border: #e3e9e6;
+    --warning: #9b6515;
+    --warning-soft: #fff5df;
+    --success: #18734f;
+    --success-soft: #e8f5ee;
+    --danger: #b33a32;
+    --danger-soft: #fff0ee;
+    --shadow: 0 12px 32px rgba(35, 58, 51, 0.07);
+}
+
+/* 2. إعدادات الصفحة العامة */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 20px;
+    color: var(--text);
+    background: var(--background);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    animation: pageEnter 0.6s ease both;
+}
+
+/* 3. الشريط العلوي */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: #ffffff;
+    background: var(--primary);
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+/* 4. عنوان الصفحة */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 34px 0 26px;
+}
+
+.eyebrow,
+.section-kicker {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.4;
+}
+
+.page-description {
+    max-width: 650px;
+    margin: 10px 0 0;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.heading-mark {
+    display: grid;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    place-items: center;
+    background: var(--primary-soft);
+    border-radius: 22px;
+    font-size: 32px;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+/* 5. بطاقة ملخص الطلاب */
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 110px;
+    margin-bottom: 22px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.summary-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    place-items: center;
+    background: var(--primary-soft);
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.summary-label,
+.summary-value {
+    margin: 0;
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.summary-value {
+    margin-top: 5px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.summary-note {
+    margin: 0 0 0 auto;
+    padding: 8px 12px;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* 6. بطاقات المحتوى */
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.6fr);
+    gap: 22px;
+}
+
+.form-card,
+.table-card,
+.results-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.section-kicker {
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.section-number {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 7. نموذج إضافة الطالب */
+#studentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    color: var(--text);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 124, 112, 0.13);
+}
+
+.form-hint {
+    margin: 2px 0 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#addBtn {
+    min-height: 46px;
+    margin-top: 3px;
+    color: #ffffff;
+    background: var(--primary);
+    border: 0;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#addBtn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 8. رسائل التنبيه */
+.message {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.message.show {
+    display: block;
+    animation: pageEnter 0.3s ease both;
+}
+
+.message.error {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.message.success {
+    color: var(--success);
+    background: var(--success-soft);
+}
+
+/* 9. جدول الطلاب */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 530px;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+th,
+td {
+    padding: 14px 13px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    background: var(--surface-soft);
+    font-size: 12px;
+}
+
+td {
+    font-size: 13px;
+}
+
+tbody tr {
+    animation: pageEnter 0.35s ease both;
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* 10. نتائج الطلاب المتعثرين */
+.results-card {
+    margin-top: 22px;
+}
+
+.range-badge {
+    padding: 8px 12px;
+    color: var(--warning);
+    background: var(--warning-soft);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.results-box {
+    display: grid;
+    gap: 10px;
+}
+
+.empty-results {
+    margin: 0;
+    padding: 17px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 16px;
+    color: var(--text);
+    background: var(--warning-soft);
+    border-right: 3px solid #d69a35;
+    border-radius: 9px;
+    animation: pageEnter 0.35s ease both;
+}
+
+.result-id {
+    font-weight: bold;
+}
+
+.result-average {
+    color: var(--warning);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 11. تذييل الصفحة */
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 22px 2px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 12. ألوان الوضع الليلي */
+body.dark-mode {
+    --background: #151b1a;
+    --surface: #202927;
+    --surface-soft: #252f2c;
+    --text: #edf4f1;
+    --muted: #a0b0aa;
+    --primary: #54b7a5;
+    --primary-dark: #3e9f8e;
+    --primary-soft: #263f3a;
+    --border: #35423e;
+    --warning: #f1c36e;
+    --warning-soft: #3d3525;
+    --success: #7bd1a7;
+    --success-soft: #243d32;
+    --danger: #ffaaa1;
+    --danger-soft: #422c2b;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* 13. الحركات والتصميم المتجاوب */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        padding-top: 27px;
+    }
+}
+
+@media (max-width: 520px) {
+    .top-bar {
+        align-items: flex-start;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .theme-toggle {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .heading-mark {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+        border-radius: 16px;
+        font-size: 25px;
+    }
+
+    .summary-card {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .summary-note {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .form-card,
+    .table-card,
+    .results-card {
+        padding: 18px;
+    }
+
+    .result-item,
+    .page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
